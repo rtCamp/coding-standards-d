@@ -4,16 +4,70 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/PHPCSStandards/PHP_CodeSniffer/master/phpcs.xsd"
 >
-	<description>rtCamp Coding Standards</description>
+	<description>rtCamp Coding Standards - Extended</description>
 
 	<!--
-		Included by rtCamp-Strict:
-		- rtCamp-Minimum
-		- rtCamp-Basic
-		- rtCamp-Extra
+		The upstream rtCamp standard, from rtcamp/wp-phpcs.
+		@see https://github.com/rtCamp/wp-tooling/tree/main/composer-packages/phpcs
+	-->
+	<rule ref="rtCampWP">
+	 <exclude name="WordPress.Files.FileName" />
+	</rule>
+
+	<!--
+		Everything below is what this package still adds on top of rtCampWP.
+		Each block is waiting on an upstream proposal, and should be deleted once it lands.
 	-->
 
-	<rule ref="rtCamp-Strict" />
-	<rule ref="rtCamp-Docs" />
+	<!--
+		Pending upstream: added to rtCampWP.
+		(upstream PR: TBD)
+	-->
+	<rule ref="SlevomatCodingStandard.Classes.DisallowLateStaticBindingForConstants" />
+	<rule ref="SlevomatCodingStandard.Functions.DisallowEmptyFunction" />
+	<rule ref="SlevomatCodingStandard.Namespaces.MultipleUsesPerLine" />
+
+	<!--
+		Pending upstream: new rtCampWP-Extra standard (product / open-source work).
+		(upstream PR: TBD)
+	-->
+	<rule ref="SlevomatCodingStandard.Classes.DisallowConstructorPropertyPromotion" />
+	<rule ref="SlevomatCodingStandard.Exceptions.DisallowNonCapturingCatch" />
+	<rule ref="SlevomatCodingStandard.Namespaces.FullyQualifiedClassNameInAnnotation">
+		<properties>
+			<property name="ignoredAnnotationNames" type="array">
+				<element value="@phpstan-import-type" />
+				<element value="@phpstan-param" />
+				<element value="@phpstan-return" />
+				<element value="@phpstan-template" />
+				<element value="@phpstan-type" />
+				<element value="@phpstan-var" />
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+		Pending upstream: class/trait/first-function spacing (needs org discussion).
+		No blank line after a class's opening brace, before its first trait `use`, or before its first method.
+		(upstream PR: TBD)
+	-->
+	<rule ref="SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces">
+		<properties>
+			<property name="linesCountAfterOpeningBrace" value="0" />
+			<property name="linesCountBeforeClosingBrace" value="0" />
+		</properties>
+	</rule>
+	<rule ref="SlevomatCodingStandard.Classes.TraitUseSpacing">
+		<properties>
+			<property name="linesCountBeforeFirstUseWhenFirstInClass" value="0" />
+		</properties>
+	</rule>
+	<rule ref="Squiz.WhiteSpace.FunctionSpacing">
+		<properties>
+			<property name="spacing" value="1" />
+			<property name="spacingBeforeFirst" value="0" />
+			<property name="spacingAfterLast" value="0" />
+		</properties>
+	</rule>
 
 </ruleset>

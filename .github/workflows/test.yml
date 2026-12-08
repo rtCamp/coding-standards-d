@@ -31,7 +31,7 @@ jobs:
 
     strategy:
       matrix:
-        php: [8.5, 8.4, 8.3, 8.2, 8.1, 8.0, 7.4]
+        php: [8.5, 8.4, 8.3, 8.2]
 
     steps:
       - name: Checkout code
@@ -61,9 +61,9 @@ jobs:
           # Bust the cache at least once a month - output format: YYYY-MM.
           custom-cache-suffix: $(date -u "+%Y-%m")
 
-      # Validate the Ruleset XML files.
-      - name: Validate the WordPress rulesets
+      # Validate the Ruleset XML file.
+      - name: Validate the rtCamp ruleset
         uses: phpcsstandards/xmllint-validate@d0ee207a94a9539f5d14e78e3b13a81385252c88 # v2.0.1
         with:
-          pattern: './*/ruleset.xml'
+          pattern: './rtCamp/ruleset.xml'
           xsd-file: 'vendor/squizlabs/php_codesniffer/phpcs.xsd'

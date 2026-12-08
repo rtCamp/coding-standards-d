@@ -4,6 +4,7 @@
 	"description": "PHP_CodeSniffer rules (sniffs) for Enterprise WordPress.",
 	"keywords": [
 		"phpcs",
+		"rtcamp",
 		"wpcs",
 		"vipcs",
 		"static analysis",
@@ -33,17 +34,10 @@
 	"minimum-stability": "dev",
 	"prefer-stable": true,
 	"require": {
-		"php": ">=7.4",
-		"slevomat/coding-standard": "^8.12",
-		"automattic/vipwpcs": "^3.0",
-		"phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha"
-	},
-	"require-dev": {
-		"php-parallel-lint/php-parallel-lint": "^1.3.2",
-		"php-parallel-lint/php-console-highlighter": "^1.0.0",
-		"phpcsstandards/phpcsdevtools": "^1.0"
+		"php": ">=8.2",
+		"rtcamp/wp-phpcs": "^2.0"
 	},
 	"scripts": {
-		"lint": "xmllint --noout --schema vendor/squizlabs/php_codesniffer/phpcs.xsd ./*/ruleset.xml"
+		"lint": "xmllint --noout --schema vendor/squizlabs/php_codesniffer/phpcs.xsd ./rtCamp/ruleset.xml"
 	}
 }

@@ -56,14 +56,14 @@
 	<config name="minimum_wp_version" value="6.9" />
 
 	<!-- Rules: rtCamp Coding Standards -->
-	<!-- https://github.com/rtCamp/coding-standards-d/rtCamp/ruleset.xml -->
-	<rule ref="rtCamp" />
+	<!-- https://github.com/rtCamp/coding-standards-d/blob/main/rtCamp/ruleset.xml -->
+	<rule ref="rtCamp">
+		<!-- Exclude any rules that don't fit your project. E.g:
+		<exclude name="PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket" />
+		-->
+	</rule>
 
 	<!-- Then, add your additional rulesets or rules. E.g:
-
-	<rule ref="rtCamp-Extra">
-		<exclude name="PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket" />
-	</rule>
 
 	<rule ref="SlevomatCodingStandard.ControlStructures.EarlyExit" />
 	-->
