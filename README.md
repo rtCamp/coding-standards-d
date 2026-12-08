@@ -7,6 +7,9 @@
 > [!WARNING]
 > This is an experimental project by @justlevine that is not (yet?) endorsed or supported by rtCamp.
 
+> [!IMPORTANT]
+> `rtCamp` now extends `rtCampWP` from [`rtcamp/wp-phpcs`](https://github.com/rtCamp/wp-tooling/tree/main/composer-packages/phpcs). The remaining differences are being upstreamed, after which this package will be deprecated.
+
 ---
 
 A compact collection of PHPCS rulesets and sniffs for enterprise WordPress projects. It combines and curates rules from:
@@ -35,21 +38,11 @@ Consistent coding standards reduce bugs, prevent common mistakes, and lower tech
 
 ## Rulesets
 
-- [`rtCamp`](rtCamp/ruleset.xml): the full superset with all of the sniffs in the project.
-
-  🎯 **Use this by default** and customize as needed, unless you have a particular reason to use or compose the others.
-
-- [`rtCamp-Minimum`](./rtCamp-Minimum/ruleset.xml): Essential sniffs for enterprise-ready code. All rtCamp code should pass this.
-
-- [`rtCamp-Basic`](./rtCamp-Basic/ruleset.xml): Everything in `rtCamp-Minimum` plus practical, autofixable sniffs. This is recommended for client projects where we don't know the skill level of the developers who will be maintaining the project after handoff.
-
-- [`rtCamp-Extra`](./rtCamp-Extra/ruleset.xml): `rtCamp-Basic` plus additional quality-focused sniffs for internal projects that prioritize higher standards without `rtCamp-Strict`'s rigidity.
-
-- [`rtCamp-Strict`](./rtCamp-Strict/ruleset.xml): `rtCamp-Basic` plus stricter functional sniffs for maximum quality and maintainability. This is recommended for public plugins and themes, or any project where you want to ensure the highest standards of code quality.
-
-- [`rtCamp-Docs`](./rtCamp-Docs/ruleset.xml): Doc-block and comment sniffs to ensure clear, well-documented code. This is recommended for any project where you want to ensure that your code is well-documented and easy to understand - by developers and AI agents alike.
+- [`rtCamp`](rtCamp/ruleset.xml): [`rtCampWP`](https://github.com/rtCamp/wp-tooling/tree/main/composer-packages/phpcs) plus the rules still pending upstream.
 
 ## Installation
+
+Requires PHP 8.2+, and `"minimum-stability": "alpha"` with `"prefer-stable": true` in your `composer.json` (PHPCompatibility 10 is still in alpha).
 
 Recommended via [Composer](https://getcomposer.org/):
 
@@ -62,6 +55,12 @@ This will install the latest compatible versions of PHPCS and _all the external 
 We recommend the [PHP_CodeSniffer Standards Composer Installer Plugin](https://github.com/Dealerdirect/phpcodesniffer-composer-installer), which handles the registration of all of the installed standards, so there is no need to set the `installed_paths` config value manually, for single or multiple standards.
 
 For more information about installation and usage, see the [WPCS readme](https://github.com/WordPress/WordPress-Coding-Standards#Installation).
+
+## Upgrading from 0.1
+
+- `rtCamp-Minimum`, `rtCamp-Basic`, `rtCamp-Extra`, `rtCamp-Strict` and `rtCamp-Docs` were removed. Use `rtCamp` instead.
+- `Squiz.Commenting.FunctionComment.ParamCommentFullStop` is now enforced.
+- `SlevomatCodingStandard.Functions.UnusedParameter` was dropped, as it duplicates `Generic.CodeAnalysis.UnusedFunctionParameter`.
 
 ## Configuring your project
 
