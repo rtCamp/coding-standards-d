@@ -9,6 +9,15 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## [0.2.1](https://github.com/rtCamp/coding-standards-d/compare/v0.2.0...v0.2.1) (2026-12-24)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.2 ([#26](https://github.com/rtCamp/coding-standards-d/issues/26)) ([c78788b](https://github.com/rtCamp/coding-standards-d/commit/c78788b093100b23bac23e09d62700a7eb767482))
+* **deps:** bump googleapis/release-please-action from 5.0.2 to 5.0.4 ([#28](https://github.com/rtCamp/coding-standards-d/issues/28)) ([9590c05](https://github.com/rtCamp/coding-standards-d/commit/9590c05653d6252e724e6ad89caa9f797c697ebe))
+* **deps:** bump shivammathur/setup-php from 2.40.0 to 2.41.0 ([#29](https://github.com/rtCamp/coding-standards-d/issues/29)) ([8776dda](https://github.com/rtCamp/coding-standards-d/commit/8776ddaf5dcfef38c82a87491a99da35ce3bdb25))
+
 ## [0.2.0](https://github.com/rtCamp/coding-standards-d/compare/v0.1.1...v0.2.0) (2026-12-08)
 
 
